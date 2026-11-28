@@ -1,0 +1,40 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: "2"
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+      - name: Build the proof library and audit its axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification-runs
+          lake --no-ansi --fail-fast build 2>&1 | tee verification-runs/lake-build.log
+          lake --no-ansi --fail-fast build Axioms 2>&1 | tee verification-runs/axioms.log
+      - name: Preserve verification logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: josephson-verification
+          path: verification-runs/
+          if-no-files-found: ignore

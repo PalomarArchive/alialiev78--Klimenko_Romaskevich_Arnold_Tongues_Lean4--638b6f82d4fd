@@ -1,0 +1,40 @@
+name: Comparator and NanoDa
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: "2"
+
+jobs:
+  comparator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install bubblewrap
+        run: sudo apt-get update -qq && sudo apt-get install -y bubblewrap
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+      - name: Build and compare the submitted statements
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification-runs
+          lake --no-ansi --fail-fast build +Challenge +Solution
+          lake comparator --config comparator.json 2>&1 | tee verification-runs/comparator.log
+      - name: Preserve the Comparator log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: josephson-comparator
+          path: verification-runs/comparator.log
+          if-no-files-found: ignore

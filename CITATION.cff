@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical article below and this formalization when referring to the Lean development."
+type: software
+title: "Asymptotic Properties of Arnold Tongues and Josephson Effect — Lean 4 Formalization"
+version: 0.9.0
+authors:
+  - family-names: Aliev
+    given-names: Ali
+license: MIT
+preferred-citation:
+  type: article
+  title: "Asymptotic properties of Arnold tongues and Josephson effect"
+  authors:
+    - family-names: Klimenko
+      given-names: A.
+    - family-names: Romaskevich
+      given-names: O.
+  journal: "Moscow Mathematical Journal"
+  year: 2014
+  volume: 14
+  issue: 2
+  start: 367
+  end: 384
+  doi: "10.17323/1609-4514-2014-14-2-367-384"
+  url: "https://doi.org/10.17323/1609-4514-2014-14-2-367-384"

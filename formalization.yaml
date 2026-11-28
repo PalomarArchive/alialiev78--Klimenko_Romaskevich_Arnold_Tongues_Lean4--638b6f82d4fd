@@ -1,0 +1,364 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Asymptotic Properties of Arnold Tongues and Josephson Effect — Lean 4 Formalization
+  description: Lean 4 formalization of the rotation number, Bessel asymptotics, and Arnold tongue boundaries
+    of the Josephson equation in Klimenko and Romaskevich (arXiv:1305.6746v3). It verifies a counterexample
+    to the damping-uniform estimate in Theorem 4 on the class of forcings analytic at every real point
+    with fixed admissibility bounds, and proves the corrected uniform bound. The development proves
+    stationary-phase expansions for one-sided slopes and a derivative estimate for the signed boundary gap.
+    A single theorem gives one slowly oscillating Lipschitz forcing with exact Bessel, endpoint, and
+    width limit sets, and exactly one transverse coincidence in every sufficiently late phase cell.
+    The cosine forcing also has unique transverse coincidences in late phase cells.
+  authors:
+  - Ali Aliev
+  responsible_maintainers:
+  - Ali Aliev
+  license: MIT
+classification:
+  arxiv:
+  - math.DS
+  - math.CA
+  msc2020: ["37E45", "34E05"]
+sources:
+- title: Asymptotic properties of Arnold tongues and Josephson effect
+  authors:
+  - A. Klimenko
+  - O. Romaskevich
+  id: arXiv:1305.6746v3
+  location: https://arxiv.org/abs/1305.6746v3
+  type: paper
+  relationship: independently-proves
+  note: Moscow Mathematical Journal 14(2), 367–384 (2014), DOI 10.17323/1609-4514-2014-14-2-367-384.
+    The statement alignment and corrections refer specifically to arXiv v3.
+  author_endorsement: not-contacted
+status:
+  scope: The source-based development covers the rotation and Bessel estimates in Sections 2–5, integer
+    phase locking, the two integer tongue boundaries and adjacencies. It includes a log-free refinement
+    of the cosine-forcing bound, a counterexample and replacement for the damping-uniform estimate in
+    Theorem 4, and the stationary-phase expansion under differentiability at the zeros or with separate
+    one-sided slopes. Further results give uniform Bessel decay under a linear sublevel bound, analytic
+    dependence on amplitude, sharp logarithmic error for the asymmetric forcing at unit damping, and
+    exact Bessel, joint endpoint, and width cluster sets for one slowly oscillating Lipschitz forcing.
+    The selected joint theorem gives these cluster sets, the modulated width and midpoint profiles,
+    unique transverse late coincidences, and the width cusp for that same forcing. The signed-gap
+    derivative estimate is at fixed positive damping and integer winding. Exactly one transverse
+    coincidence per sufficiently late phase cell is also proved for the original cosine forcing.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Josephson.rotation_estimate
+    file: Josephson/Estimates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Josephson.bessel_estimate
+    file: Josephson/Estimates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Josephson.analyticForcing_violates_uniform_section5_bound
+    file: Josephson/SmoothTheorem4Counterexample.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Josephson.section5_bessel_estimate_corrected
+    file: Josephson/CorrectedBesselEstimate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Josephson.forcedBesselJ_oneSided_stationary_phase
+    file: Josephson/OneSidedStationaryForcing.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Josephson.exists_admissible_forcing_with_joint_bessel_width_and_adjacencies
+    file: Josephson/SlowForcingJointWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Josephson.forcedBessel_gap_derivative_fixed_damping
+    file: Josephson/ForcedBesselGapDerivative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Josephson.cosineForcing_unique_adjacencies
+    file: Josephson/CosineUniqueAdjacencies.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: ChatGPT Work
+    tool_setup: Lean 4.35.0-rc2, Lake, Mathlib at the pinned revision, and local kernel checks
+    cost:
+      wall_time: Not tracked for the full development
+      spend_usd: Subscription-based
+      hardware: Linux cloud workspace
+    prompting_notes: Develop and verify the Lean proofs of the article, its corrections, and the stated
+      extensions. The maintainer supplied the article, scope, and attribution instructions.
+  spend_usd: Subscription-based
+  notes: OpenAI Codex was the sole AI system used for proof development, local verification, and release
+    preparation. The human author and responsible maintainer is Ali Aliev.
+fidelity:
+  divergences: The correspondence is anchored to arXiv:1305.6746v3. The journal reference is bibliographic.
+    Theorem 3 adds a Lipschitz response assumption for the flow and the estimate constants remain independent
+    of that Lipschitz constant. The printed damping-uniform Theorem 4 fails for forcings analytic at
+    every real point with common admissibility bounds. The corrected logarithmic term is K3*log(b/mu)/(b*mu). Equation (10)'s
+    printed phase is refuted at unit damping and winding zero. The formal expansion follows (8)–(9).
+    Equation (28) uses an additive o(z^(-1/2)) remainder and differentiability at forcing zeros for
+    the printed coefficients. A separate extension allows distinct one-sided slopes. The joint theorem
+    binds the cluster sets, width profile, and unique transverse coincidences to one slowly oscillating
+    forcing. The coincidence conclusions for cosine and slowly oscillating forcing are at fixed damping
+    and winding. The large-amplitude thresholds are existential. The proof library records extensions beyond the
+    cited results. Literature priority for those extensions is undetermined.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Self-assessed against arXiv:1305.6746v3. The current selection contains 36 statements.
+    The axiom audit covers 135 declarations. The revised selection states pointwise real analyticity
+    for the Theorem 4 counterexample class and binds the slowly oscillating results to one forcing.
+alignment:
+  namespace: Josephson
+  statements:
+  - source: Theorem 1 and equation (6)
+    lean: Josephson.rotation_estimate
+    module: Josephson.Estimates
+    status: proved
+    note: Both uniform rotation-number bounds.
+  - source: Theorem 2 and equations (8) and (9)
+    lean: Josephson.bessel_estimate
+    module: Josephson.Estimates
+    status: proved
+    note: Both uniform Bessel estimates in the article's normalization.
+  - source: Refinement of Theorem 2
+    lean: Josephson.bessel_estimate_no_log
+    module: Josephson.Estimates
+    status: proved
+    note: A uniform Bessel bound without a logarithmic loss.
+  - source: Section 1, full frontier at fixed μ
+    lean: Josephson.integer_tongue_frontier
+    module: Josephson.TongueFrontier
+    status: proved
+    note: The frontier in the (a,b) plane is exactly the union of both phase graphs.
+  - source: Section 2, infinitely many adjacencies
+    lean: Josephson.unbounded_adjacencies
+    module: Josephson.Adjacencies
+    status: proved
+    note: Coincidences occur at arbitrarily large positive forcing, at every fixed positive μ.
+  - source: Section 1, quantization of phase locking
+    lean: Josephson.phase_lock_iff_integer
+    module: Josephson.Adjacencies
+    status: proved
+    note: The level set in the positive-μ parameter domain has interior exactly for integer rotation
+      numbers.
+  - source: Section 5, an admissible asymmetric forcing
+    lean: Josephson.asymmetricForcing_hypotheses
+    module: Josephson.AsymmetricForcing
+    status: proved
+    note: The explicit even mean-zero forcing obeys the four bounds and has distinct one-sided slopes.
+  - source: Section 5, Theorem 3
+    lean: Josephson.section5_rotation_estimate
+    module: Josephson.TransverseForcing
+    status: adapted
+    note: Both uniform estimates for general time forcing under the stated sublevel condition. The response
+      is explicitly Lipschitz for IVP uniqueness, and the constants do not depend on its Lipschitz constant.
+  - source: Section 5, Theorem 4 in arXiv v3
+    lean: Josephson.asymmetricForcing_violates_section5_bound
+    module: Josephson.Theorem4Counterexample
+    status: proved
+    note: An admissible even Lipschitz forcing contradicts the stated uniform logarithmic bound already
+      at the phase-zero return with rotation zero.
+  - source: Section 5, boundary phases
+    lean: Josephson.forced_integer_tongue_section
+    module: Josephson.ForcedTongues
+    status: proved
+    note: For an even bounded continuous periodic mean-zero forcing, phases zero and π give the exact
+      endpoints of the integer rotation section.
+  - source: Section 5, corrected Theorem 4
+    lean: Josephson.section5_bessel_estimate_corrected
+    module: Josephson.CorrectedBesselEstimate
+    status: proved
+    note: Both boundary estimates hold with constants uniform over the stated forcing class and the
+      logarithmic contribution K₃ log(b/μ)/(bμ).
+  - source: Section 5, asymptotic phase grid of adjacencies
+    lean: Josephson.exists_admissible_forcing_with_localized_adjacencies
+    module: Josephson.SlowForcingGridWitnesses
+    status: proved
+    note: Every late coincidence approaches the phase grid. There are coincidences near each late node,
+      with a strictly increasing selection of asymptotically exact spacing.
+  - source: Section 5, Bessel zeros and tongue coincidences
+    lean: Josephson.exists_admissible_forcing_with_bessel_adjacency_comparison
+    module: Josephson.SlowForcingGridWitnesses
+    status: proved
+    note: Each late phase cell has a unique Bessel zero. Every sufficiently late coincidence lies within
+      C(1+log z)/√z of a Bessel zero, with the converse bound at each late Bessel zero.
+  - source: Section 5, analytic dependence on amplitude
+    lean: Josephson.analyticAt_forcedPhaseBias
+    module: Josephson.ForcedBiasAnalytic
+    status: proved
+    note: The return bias is real analytic in amplitude for continuous bounded mean-zero forcing.
+  - source: Section 5, one slowly oscillating forcing with joint Bessel, width, and coincidence results
+    lean: Josephson.exists_admissible_forcing_with_joint_bessel_width_and_adjacencies
+    module: Josephson.SlowForcingJointWitness
+    status: proved
+    note: One admissible even Lipschitz forcing realizes the exact Bessel ranges, modulated width and
+      midpoint profiles, endpoint and width limit sets, a unique transverse coincidence in every
+      sufficiently late phase cell, and the linear opening law for the width at late coincidences.
+  - source: Limits of the Section 5 stationary-phase formula
+    lean: Josephson.exists_admissible_forcing_with_aligned_bessel_interval
+    module: Josephson.SlowForcingWitnesses
+    status: proved
+    note: An admissible even Lipschitz forcing has an exact interval of zero-order scaled Bessel limits
+      at frequencies with identical central phase.
+  - source: Limits of the Section 5 boundary asymptotics
+    lean: Josephson.exists_admissible_forcing_without_fixed_boundary_profiles
+    module: Josephson.SlowForcingBoundaryLimits
+    status: proved
+    note: For an admissible forcing, neither zero-turn boundary has a harmonic profile with fixed coefficients
+      at the central stationary frequency.
+  - source: Exact small-sublevel density in Section 5
+    lean: Josephson.tendsto_oneSided_forcing_sublevel_density
+    module: Josephson.ForcingSublevelDensity
+    status: proved
+    note: The normalized sublevel measure converges to the sum of reciprocal one-sided slope magnitudes
+      over the canonical period.
+  - source: Uniform bound on the one-sided stationary profile
+    lean: Josephson.abs_oneSidedBesselProfile_le_of_sublevel
+    module: Josephson.StationaryProfileBound
+    status: proved
+    note: With N zeros in the canonical period the profile is bounded by the square root of N times
+      L₃ divided by twice the period.
+  - source: Aggregate inverse-slope bound
+    lean: Josephson.oneSided_forcingSlopeMass_le_of_sublevel
+    module: Josephson.ForcingSlopeMass
+    status: proved
+    note: The total inverse magnitude of the two slopes at all zeros in the half-open period is bounded
+      by the sublevel coefficient L₃.
+  - source: Decay for the full Lipschitz sublevel class
+    lean: Josephson.forcedBesselJ_abs_le_inv_sqrt
+    module: Josephson.ForcedBesselDecay
+    status: proved
+    note: The generalized Bessel integral has a uniform inverse-square-root bound for |k| ≤ √z, with
+      no derivative assumption at the zeros.
+  - source: Section 5, equation (28) for Lipschitz forcing differentiable at its zeros
+    lean: Josephson.forcedBesselJ_stationary_phase_at_differentiable_zeros
+    module: Josephson.OneSidedStationaryForcing
+    status: proved
+    note: The classical stationary sum and additive little-o remainder require ordinary differentiability
+      only at the zeros.
+  - source: Section 5, stationary phase with unequal one-sided slopes
+    lean: Josephson.forcedBesselJ_oneSided_stationary_phase
+    module: Josephson.OneSidedStationaryForcing
+    status: proved
+    note: A Lipschitz forcing with one-sided derivatives at its zeros has two half-line contributions
+      per zero, with possibly different magnitudes and phases.
+  - source: Section 5, one-sided stationary profiles of both boundaries
+    lean: Josephson.forcedPhaseBias_oneSided_stationary_phase
+    module: Josephson.OneSidedStationaryForcing
+    status: proved
+    note: At fixed positive damping the two boundary biases for even forcing have opposite leading contributions
+      from the canonical stationary sum.
+  - source: Section 5, Theorem 4 with real analytic forcing
+    lean: Josephson.analyticForcing_violates_uniform_section5_bound
+    module: Josephson.SmoothTheorem4Counterexample
+    status: proved
+    note: No common choice of constants works for all forcings analytic at every real point with the
+      four forcing bounds fixed. Failure occurs on the zero-phase, zero-turn branch.
+  - source: Stationary phase for the admissible forcing with a corner
+    lean: Josephson.asymmetricForcing_stationary_phase_neg_arg
+    module: Josephson.AsymmetricStationaryPhase
+    status: proved
+    note: The contribution combines two distinct one-sided slopes and gives the leading generalized
+      Bessel profile.
+  - source: Section 1, analytic boundary curves
+    lean: Josephson.analyticAt_phaseBias
+    module: Josephson.AnalyticBias
+    status: proved
+    note: At any fixed positive μ and fixed phase, the bias is real analytic in b.
+  - source: Local finiteness of the boundary coincidences
+    lean: Josephson.closed_discrete_boundary_coincidences
+    module: Josephson.AdjacencyDiscreteness
+    status: proved
+    note: At fixed positive μ the coincidence set is closed and discrete, including near b=0.
+  - source: Exact Bessel expansion following (9)
+    lean: Josephson.besselJ_negative_argument_exact_asymptotic
+    module: Josephson.BesselExactAsymptotics
+    status: proved
+    note: The normalized Bessel term has the explicit leading amplitude and phase and an error of order
+      z⁻³ᐟ².
+  - source: Corrected trigonometric boundary expansion from (8)–(9)
+    lean: Josephson.boundary_bias_trigonometric_asymptotic
+    module: Josephson.BesselExactAsymptotics
+    status: proved
+    note: At fixed positive μ, both normalized boundaries have the correct opposite leading trigonometric
+      profiles with error of order 1/b.
+  - source: Equation (10) of arXiv v3
+    lean: Josephson.boundary_bias_printed_phase_false
+    module: Josephson.BesselExactAsymptotics
+    status: proved
+    note: The printed phase at order zero fails to approximate the zero-phase boundary at unit damping
+      with an O(log b/b) remainder for any real multiplier.
+  - source: Phase localization of adjacencies
+    lean: Josephson.adjacency_near_phase_grid
+    module: Josephson.BesselExactAsymptotics
+    status: proved
+    note: At fixed positive μ, sufficiently large coincidences lie within O(b⁻¹ᐟ²) of the phase grid
+      predicted by the exact leading cosine.
+  - source: Existence of adjacencies at the asymptotic phase grid
+    lean: Josephson.adjacency_exists_near_phase_grid
+    module: Josephson.AdjacencyGridExistence
+    status: proved
+    note: Every sufficiently large grid index has a coincidence within its phase cell with error of
+      order b⁻¹ᐟ².
+  - source: Sharpness of the corrected Section 5 logarithmic scale
+    lean: Josephson.asymmetricForcing_zeroBias_log_limit
+    module: Josephson.ForcingSharpness
+    status: proved
+    note: At unit damping, the zero-turn phase-zero error for the explicit forcing scales to the nonzero
+      signed limit −4/(15 period) after multiplication by b/log b.
+  - source: Section 5, derivative of the corrected signed-gap estimate
+    lean: Josephson.forcedBessel_gap_derivative_fixed_damping
+    module: Josephson.ForcedBesselGapDerivative
+    status: proved
+    note: At each fixed positive damping and order the scaled derivative of the gap differs from twice
+      that of the generalized Bessel integral by a vanishing error bounded by a constant times (1 +
+      log z) / z^(1/6).
+  - source: Section 2, uniqueness and transversality of late adjacencies
+    lean: Josephson.cosineForcing_unique_adjacencies
+    module: Josephson.CosineUniqueAdjacencies
+    status: proved
+    note: For the original cosine forcing, each late phase cell contains exactly one coincidence and
+      the two branches cross transversely at each late coincidence.
+acknowledgements: Lean and Mathlib.
